@@ -1,12 +1,15 @@
-from ui import load_css, page_header
 
-load_css()
+
 
 
 
 import streamlit as st
 import plotly.express as px
 from database import fetch_data
+from ui import load_css, page_header
+
+
+
 
 st.set_page_config(page_title="OLA Overview", layout="wide")
 st.title("OLA Ride Insights – Overview")

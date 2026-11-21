@@ -1,12 +1,13 @@
-from ui import load_css, page_header
-
-load_css()
-
 
 
 import streamlit as st
 import plotly.express as px
 from database import fetch_data
+from ui import load_css, page_header
+
+
+
+
 
 st.set_page_config(page_title="Ratings Analysis", layout="wide")
 st.title("Ratings Analysis")
@@ -67,6 +68,9 @@ if not driver_df.empty:
 st.divider()
 
 st.subheader("Customer Ratings Distribution")
+
+
+
 
 customer_query = """
 SELECT
