@@ -1,0 +1,7 @@
+{
+    "initial_rating": 1500,
+    "k_factor": 10,
+    "home_advantage": 60,
+    "training_seasons": "2010-2018",
+    "training_error": 0.1668168628273873
+}

@@ -1,0 +1,8 @@
+{
+    "home_adjustment": 60.0,
+    "draw_parameter": 0.3089062500000004,
+    "training_start_season": 2010,
+    "training_end_season": 2018,
+    "test_start_season": 2019,
+    "test_end_season": 2025
+}

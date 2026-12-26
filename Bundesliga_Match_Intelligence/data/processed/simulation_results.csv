@@ -1,0 +1,19 @@
+league_shortcut,season_start_year,as_of_matchday,team_id,team_name,expected_points,p_title,p_top4,p_relegation,n_sims
+bl1,2024,20,199,1. FC Heidenheim 1846,29.32,0.0,0.0,0.7247,10000
+bl1,2024,20,80,1. FC Union Berlin,36.82,0.0,0.0001,0.1322,10000
+bl1,2024,20,81,1. FSV Mainz 05,50.27,0.0,0.0989,0.0002,10000
+bl1,2024,20,6,Bayer 04 Leverkusen,71.45,0.1249,0.9988,0.0,10000
+bl1,2024,20,7,Borussia Dortmund,52.48,0.0,0.1838,0.0,10000
+bl1,2024,20,87,Borussia Mönchengladbach,48.82,0.0,0.0525,0.0004,10000
+bl1,2024,20,91,Eintracht Frankfurt,59.45,0.0008,0.748,0.0,10000
+bl1,2024,20,95,FC Augsburg,41.49,0.0,0.0014,0.0162,10000
+bl1,2024,20,40,FC Bayern München,79.15,0.8741,1.0,0.0,10000
+bl1,2024,20,98,FC St. Pauli,37.39,0.0,0.0,0.1076,10000
+bl1,2024,20,104,Holstein Kiel,27.21,0.0,0.0,0.8711,10000
+bl1,2024,20,1635,RB Leipzig,57.91,0.0001,0.6186,0.0,10000
+bl1,2024,20,112,SC Freiburg,49.93,0.0,0.0756,0.0001,10000
+bl1,2024,20,134,SV Werder Bremen,48.09,0.0,0.031,0.0002,10000
+bl1,2024,20,175,TSG Hoffenheim,35.36,0.0,0.0,0.2279,10000
+bl1,2024,20,16,VfB Stuttgart,52.49,0.0,0.1619,0.0,10000
+bl1,2024,20,129,VfL Bochum,26.21,0.0,0.0,0.9189,10000
+bl1,2024,20,131,VfL Wolfsburg,48.09,0.0,0.0294,0.0005,10000
