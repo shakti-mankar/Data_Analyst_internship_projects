@@ -368,3 +368,7 @@ ORDER BY
     total_wins DESC
 
 LIMIT 20;
+
+
+
+DESCRIBE sim_results;

@@ -283,3 +283,18 @@ GROUP BY
 ORDER BY
     season_start_year,
     league_shortcut;
+    
+    
+    
+show tables;
+
+SHOW TABLES LIKE '%standing%';
+SHOW TABLES LIKE '%season%';
+SHOW TABLES LIKE '%table%';
+
+
+
+
+DESCRIBE fact_match;
+DESCRIBE dim_team;
+
