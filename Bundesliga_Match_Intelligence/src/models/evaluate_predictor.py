@@ -224,3 +224,264 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+
+
+
+
+# import pandas as pd
+# from sqlalchemy import text
+
+# from src.db_connection import engine
+# from pathlib import Path
+
+
+# PREDICTIONS_FILE = Path(
+#     "data/processed/all_match_predictions.csv"
+# )
+
+# MODEL_NAME = "Elo Match Predictor"
+
+# TRAIN_START = 2010
+# TRAIN_END = 2018
+
+# TEST_START = 2019
+# TEST_END = 2025
+
+
+# def calculate_brier_score(df):
+
+#     actual = df["actual_result"].str.lower()
+
+#     actual_home = (actual == "home").astype(int)
+#     actual_draw = (actual == "draw").astype(int)
+#     actual_away = (actual == "away").astype(int)
+
+#     score = (
+#         (df["p_home"] - actual_home) ** 2
+#         + (df["p_draw"] - actual_draw) ** 2
+#         + (df["p_away"] - actual_away) ** 2
+#     )
+
+#     return score.mean()
+
+
+# def calculate_baseline_brier(df):
+
+#     actual = df["actual_result"].str.lower()
+
+#     actual_home = (actual == "home").astype(int)
+#     actual_draw = (actual == "draw").astype(int)
+#     actual_away = (actual == "away").astype(int)
+
+#     score = (
+#         (1 / 3 - actual_home) ** 2
+#         + (1 / 3 - actual_draw) ** 2
+#         + (1 / 3 - actual_away) ** 2
+#     )
+
+#     return score.mean()
+
+
+# def main():
+
+#     print("Loading match predictions...")
+
+#     if not PREDICTIONS_FILE.exists():
+#         raise FileNotFoundError(
+#             f"File not found: {PREDICTIONS_FILE}"
+#         )
+
+#     df = pd.read_csv(PREDICTIONS_FILE)
+
+#     required_columns = [
+#         "p_home",
+#         "p_draw",
+#         "p_away",
+#         "actual_result",
+#         "season_start_year"
+#     ]
+
+#     missing = [
+#         column for column in required_columns
+#         if column not in df.columns
+#     ]
+
+#     if missing:
+#         raise ValueError(
+#             f"Missing columns: {missing}\n"
+#             f"Available columns: {list(df.columns)}"
+#         )
+
+#     df["season_start_year"] = pd.to_numeric(
+#         df["season_start_year"],
+#         errors="coerce"
+#     )
+
+#     for column in ["p_home", "p_draw", "p_away"]:
+#         df[column] = pd.to_numeric(
+#             df[column],
+#             errors="coerce"
+#         )
+
+#     df["actual_result"] = (
+#         df["actual_result"].astype(str).str.lower()
+#     )
+
+#     df = df.dropna(
+#         subset=required_columns
+#     ).copy()
+
+#     df = df[
+#         df["actual_result"].isin(["home", "draw", "away"])
+#     ]
+
+#     df = df[
+#         (df["season_start_year"] >= TEST_START)
+#         & (df["season_start_year"] <= TEST_END)
+#     ].copy()
+
+#     if df.empty:
+#         raise ValueError(
+#             "No valid test predictions found for 2019–2025."
+#         )
+
+#     if (
+#         (df[["p_home", "p_draw", "p_away"]] < 0).any().any()
+#         or (df[["p_home", "p_draw", "p_away"]] > 1).any().any()
+#     ):
+#         raise ValueError(
+#             "Prediction probabilities must be between 0 and 1."
+#         )
+
+#     probability_sum = df[
+#         ["p_home", "p_draw", "p_away"]
+#     ].sum(axis=1)
+
+#     if not ((probability_sum - 1).abs() < 0.01).all():
+#         raise ValueError(
+#             "Prediction probabilities do not sum to approximately 1."
+#         )
+
+#     print(f"Test matches: {len(df)}")
+
+#     # Calculate model scores
+
+#     brier_score = calculate_brier_score(df)
+
+#     baseline_score = calculate_baseline_brier(df)
+
+#     # Calculate predicted outcome
+
+#     df["predicted_result"] = (
+#         df[["p_home", "p_draw", "p_away"]]
+#         .idxmax(axis=1)
+#         .map({
+#             "p_home": "home",
+#             "p_draw": "draw",
+#             "p_away": "away"
+#         })
+#     )
+
+#     home_df = df[df["actual_result"] == "home"]
+#     draw_df = df[df["actual_result"] == "draw"]
+#     away_df = df[df["actual_result"] == "away"]
+
+#     home_accuracy = (
+#         (home_df["predicted_result"] == "home").mean()
+#         if not home_df.empty else None
+#     )
+
+#     draw_accuracy = (
+#         (draw_df["predicted_result"] == "draw").mean()
+#         if not draw_df.empty else None
+#     )
+
+#     away_accuracy = (
+#         (away_df["predicted_result"] == "away").mean()
+#         if not away_df.empty else None
+#     )
+
+#     print("\n========== MODEL REPORT ==========")
+
+#     print("Model:", MODEL_NAME)
+#     print("Training period:", TRAIN_START, "-", TRAIN_END)
+#     print("Testing period:", TEST_START, "-", TEST_END)
+#     print("Test matches:", len(df))
+#     print(f"Brier Score: {brier_score:.6f}")
+#     print(f"Baseline Brier Score: {baseline_score:.6f}")
+
+#     print("Home accuracy:", home_accuracy)
+#     print("Draw accuracy:", draw_accuracy)
+#     print("Away accuracy:", away_accuracy)
+
+#     if brier_score < baseline_score:
+#         print("Result: Model beats the uniform baseline.")
+#     else:
+#         print("Result: Model does not beat the uniform baseline.")
+
+#     print("==================================")
+
+#     # Save metrics to MySQL
+
+#     insert_query = text("""
+#         INSERT INTO model_evaluation (
+#             model_name,
+#             train_start_year,
+#             train_end_year,
+#             test_start_year,
+#             test_end_year,
+#             test_brier_score,
+#             baseline_brier_score,
+#             home_accuracy,
+#             draw_accuracy,
+#             away_accuracy,
+#             total_test_matches
+#         )
+#         VALUES (
+#             :model_name,
+#             :train_start_year,
+#             :train_end_year,
+#             :test_start_year,
+#             :test_end_year,
+#             :test_brier_score,
+#             :baseline_brier_score,
+#             :home_accuracy,
+#             :draw_accuracy,
+#             :away_accuracy,
+#             :total_test_matches
+#         )
+#     """)
+
+#     parameters = {
+#         "model_name": MODEL_NAME,
+#         "train_start_year": TRAIN_START,
+#         "train_end_year": TRAIN_END,
+#         "test_start_year": TEST_START,
+#         "test_end_year": TEST_END,
+#         "test_brier_score": float(brier_score),
+#         "baseline_brier_score": float(baseline_score),
+#         "home_accuracy": (
+#             float(home_accuracy)
+#             if home_accuracy is not None else None
+#         ),
+#         "draw_accuracy": (
+#             float(draw_accuracy)
+#             if draw_accuracy is not None else None
+#         ),
+#         "away_accuracy": (
+#             float(away_accuracy)
+#             if away_accuracy is not None else None
+#         ),
+#         "total_test_matches": len(df)
+#     }
+
+#     with engine.begin() as connection:
+#         connection.execute(insert_query, parameters)
+
+#     print("\nModel evaluation saved successfully to MySQL!")
+
+
+# if __name__ == "__main__":
+#     main()
