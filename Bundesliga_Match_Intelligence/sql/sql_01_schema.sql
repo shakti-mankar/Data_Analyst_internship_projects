@@ -214,3 +214,57 @@ CREATE TABLE IF NOT EXISTS table_validation (
 SHOW TABLES;
 
 
+
+
+INSERT INTO dim_league
+(league_shortcut, league_name, tier)
+VALUES
+('bl1', 'Bundesliga 1', 1),
+('bl2', 'Bundesliga 2', 2);
+
+SELECT * FROM dim_league;
+
+
+--  Verifying all six tables
+DESCRIBE dim_league;
+DESCRIBE dim_team;
+DESCRIBE dim_venue;
+DESCRIBE fact_match;
+DESCRIBE fact_goal;
+DESCRIBE table_validation;
+
+
+SELECT DATABASE();
+
+SHOW TABLES;
+
+USE bundesliga_intelligence;
+
+SELECT
+    match_id,
+    matchday,
+    home_team_id,
+    away_team_id,
+    home_goals_ft,
+    away_goals_ft,
+    is_finished
+FROM fact_match
+LIMIT 10;
+
+
+SELECT
+    goal_id,
+    match_id,
+    minute,
+    scorer_name,
+    score_home_after,
+    score_away_after,
+    is_penalty,
+    is_own_goal
+FROM fact_goal
+LIMIT 10;
+
+
+SELECT COUNT(*) AS total_goals
+FROM fact_goal;
+

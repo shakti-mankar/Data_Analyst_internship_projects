@@ -56,3 +56,54 @@ SHOW INDEX FROM fact_match;
 SHOW INDEX FROM fact_goal;
 
 SHOW INDEX FROM table_validation;
+
+
+
+
+
+
+-- Verifying tables relationships 
+
+SELECT
+    TABLE_NAME,
+    COLUMN_NAME,
+    CONSTRAINT_NAME,
+    REFERENCED_TABLE_NAME,
+    REFERENCED_COLUMN_NAME
+
+FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE
+
+WHERE TABLE_SCHEMA = 'bundesliga_intelligence'
+AND REFERENCED_TABLE_NAME IS NOT NULL
+
+ORDER BY TABLE_NAME;
+
+
+SELECT
+    m.match_id,
+    t.team_name AS home_team,
+    m.home_goals_ft
+
+FROM fact_match m
+
+JOIN dim_team t
+    ON m.home_team_id = t.team_id;
+    
+    
+    
+    
+    
+
+
+SHOW TABLES;
+
+SELECT * FROM dim_league;
+
+SELECT COUNT(*) AS total_teams
+FROM dim_team;
+
+SELECT COUNT(*) AS total_matches
+FROM fact_match;
+
+SELECT COUNT(*) AS total_goals
+FROM fact_goal;
